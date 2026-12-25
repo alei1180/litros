@@ -6,30 +6,29 @@
 <a href="https://github.com/alei1180/litros/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/alei1180/litros?style=badge"></a>
 <a href="https://github.com/alei1180/litros/issues"><img alt="GitHub issues" src="https://img.shields.io/github/issues-raw/alei1180/litros?style=badge"></a>
 <a href="https://github.com/alei1180/litros/releases/latest"><img alt="Last release" src="https://img.shields.io/github/v/release/alei1180/litros?include_prereleases&label=last%20release&style=badge"></a>
-<a href="https://sonar.openbsl.ru/dashboard?id=litros"><img alt="SonarQube: quality gate" src="https://sonar.openbsl.ru/api/project_badges/measure?project=litros&metric=alert_status&token=sqb_174d3352e142da6217583afe4bfbd7af29ee137d"></a>
-<a href="https://sonar.openbsl.ru/dashboard?id=litros"><img alt="SonarQube: coverage" src="https://sonar.openbsl.ru/api/project_badges/measure?project=litros&metric=coverage&token=sqb_174d3352e142da6217583afe4bfbd7af29ee137d"></a>
 <a href="https://litrosbadges.ru/package/litros"><img src="https://litrosbadges.ru/package/litros.svg" alt="Used by"></a>
 </p>
 
 ## Назначение
 
-`Litros` - трэкер библиотек `OneScript` на `GitHub`:
+**Litros** - трекер использования библиотек OneScript в проектах на GitHub.
 
-- Показывает информацию об использовании библиотеки (пакета) в других проектах `OneScript` на `GitHub`
-- Генерирует бэйджик о количестве использований для вставки в `markdown` файлы
+- Находит репозитории, использующие указанный пакет.
+- Генерирует динамические бейджи с количеством зависимых репозиториев для размещения в README.
 
 ## Сайт
 
-[litrosbadges.ru](https://litrosbadges.ru/)
-![litrosbadges.ru](img/litrosbadges-sample.png)
+Веб-версия Litros доступна на [litrosbadges.ru](https://litrosbadges.ru/).
+
+[![Бейдж и репозитории пакета asserts](img/litrosbadges-sample.png)](https://litrosbadges.ru/?package=asserts)
 
 ## Установка
 
-```shell
-opm install litros
-```
+Требуется OneScript 2.2.1 или новее.
 
-Требуется OneScript 2.2.0 или новее.
+```shell
+opm install -s litros
+```
 
 > **Ограничение совместимости:** приложение не поддерживает macOS на процессорах ARM (Apple Silicon),
 > поскольку используемая SQLite-зависимость не содержит нативной библиотеки для `osx-arm64`.
@@ -95,32 +94,37 @@ opm install litros
 // обнаружено подключение указанного пакета OneScript.
 //
 // Параметры:
-//   ИмяПакета - Строка - Имя анализируемого пакета
+//   ИмяПакета - Строка - Непустое имя анализируемого пакета.
 //
 // Возвращаемое значение:
 //   Структура - Результат выполнения поиска со следующими полями:
 //     * Данные - Массив из Структура - Список уникальных репозиториев, в которых найдено использование пакета:
-//       ** Идентификатор - Строка - Глобальный идентификатор GitHub
-//       ** URL           - Строка - URL репозитория
-//       ** ПолноеИмя     - Строка - Полное имя репозитория (owner/name)
-//       ** Владелец      - Строка - Логин владельца
-//       ** ЭтоФорк       - Булево - Признак форка
+//       ** Идентификатор     - Число  - Числовой Repository ID GitHub
+//       ** ИдентификаторУзла - Строка - Текущий Node ID GitHub
+//       ** Имя               - Строка - Имя репозитория
+//       ** URL               - Строка - URL репозитория
+//       ** ПолноеИмя         - Строка - Полное имя репозитория (owner/name)
+//       ** Владелец          - Строка - Логин владельца
+//       ** ЭтоФорк           - Булево - Признак форка
 //     * Успех     - Булево - Признак отсутствия ошибок при выполнении запроса к GitHub API.
 //     * Завершено - Булево - Признак полного завершения поиска.
 //                            Ложь означает, что поиск временно приостановлен и будет продолжен
 //                            при следующем вызове метода.
 //     * Сообщение - Строка - Диагностическое сообщение.
-Функция НайтиРепозитории(ИмяПакета) Экспорт
+Функция НайтиРепозитории(Знач ИмяПакета) Экспорт
 ```
-## web приложение
+
+Если имя пакета пустое или состоит из пробелов, метод вызывает исключение «Не заполнено имя пакета».
+
+## Веб-приложение
 
 ### 1. Подготовка каталога
 
-Создайте отдельную папку для web-приложения
+Создайте отдельный каталог для настроек, базы данных и журнала приложения.
 
-### 2. Настройка конфигурации
+### 2. Настройка приложения
 
-Внутри созданной папки создайте файл настроек `autumn-properties.json`:
+Сохраните в этом каталоге файл `autumn-properties.json` по примеру ниже.
 
 ```json
 {
@@ -128,6 +132,7 @@ opm install litros
         "github": {
             "Токен": "ВАШ-ТОКЕН"
         },
+        "ПутьКБД": "./litros.db",
         "ИнтервалОбработкиОчереди": 60,
         "ИнтервалПроверкиАктуальности": 300,
         "СрокАктуальностиПакета": 86400,
@@ -136,11 +141,11 @@ opm install litros
 }
 ```
 
-Токен `GitHub` можно передать и через переменную окружения: `litros.github.Токен=ВАШ-ТОКЕН`.
+Токен GitHub также можно передать через переменную окружения `litros.github.Токен`.
 
 ### 3. Запуск приложения
 
-Перейдите в каталог приложения и выполните команду:
+Выполните команду из каталога с файлом настроек.
 
 ```shell
 litros run -p 3333
@@ -148,8 +153,3 @@ litros run -p 3333
 
 **Параметры запуска:**
 * `-p` или `--port` - порт, на котором будет запущено приложение
-
-### 4. Доступ к приложению
-
-После запуска web приложение будет доступно по адресу:
-`http://127.0.0.1:3333`
