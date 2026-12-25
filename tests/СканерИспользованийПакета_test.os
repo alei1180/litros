@@ -18,9 +18,9 @@
 Процедура ПередВсеми() Экспорт
 
 	// HttpBin
-	_HttpBin = Новый HttpBin(, 3434);
+	_HttpBin = Новый HttpBin();
 	_HttpBin.УстановитьТаймаутЗапуска(20);
-	_HttpBin.УстановитьРасположениеКонтроллеров("./tests/fixtures/api-mocks");
+	_HttpBin.ДобавитьКонтроллеры("./tests/fixtures/api-mocks");
 	_HttpBin.Запустить();
 		
 	// Autumn
