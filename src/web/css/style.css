@@ -1,0 +1,855 @@
+/* Тема и общие размеры */
+:root {
+    --font-small: 0.875rem;
+    --font-secondary: 0.9375rem;
+    --radius-panel: 12px;
+    --radius-action: 8px;
+    --panel-padding: 14px;
+    --page-padding: 24px;
+    --gap-small: 8px;
+    --gap: 10px;
+
+    --page: #f6f8fc;
+    --surface: #fff;
+    --text: #141f34;
+    --secondary: #4e6078;
+    --line: #dce3ee;
+    --outline: #a4b4cc;
+    --link: #164fb5;
+    --tint: #eaf1ff;
+    --pending: #925607;
+    --pending-tint: #fff3d6;
+    --success: #147047;
+    --error: #b42318;
+}
+
+:root[data-theme="dark"] {
+    --page: #101621;
+    --surface: #182232;
+    --text: #eff5ff;
+    --secondary: #b3c2d9;
+    --line: #32425a;
+    --outline: #647d9f;
+    --link: #94beff;
+    --tint: #203657;
+    --pending: #ffce75;
+    --pending-tint: #403321;
+    --success: #7ee4ae;
+    --error: #ffa69e;
+}
+
+/* Базовые стили */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--page);
+    accent-color: var(--link);
+}
+
+svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button, input, summary, textarea {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 9px;
+    font: inherit;
+    color: inherit;
+}
+
+button, summary {
+    cursor: pointer;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-small);
+    padding: 6px 14px;
+    color: var(--link);
+    font-weight: 600;
+}
+
+button:hover, summary:hover {
+    border-color: var(--link);
+    background: var(--tint);
+}
+
+:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+}
+
+/* Шапка и навигация */
+header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.header-inner, main {
+    max-width: 916px;
+    margin: 0 auto;
+    padding: 0 var(--page-padding);
+}
+
+.header-inner, .brand, .github, form, .examples, .badge-actions,
+.result-header, h2, .filters, .repo-meta, .repo-meta span {
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+}
+
+.header-inner {
+    min-height: 80px;
+    gap: 16px;
+}
+
+.brand, .github {
+    color: inherit;
+    font-weight: 600;
+}
+
+.brand {
+    font-size: 1.625rem;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+}
+
+.brand img, .home-logo {
+    background: white;
+    border-radius: 50%;
+}
+
+.brand img {
+    width: 48px;
+}
+
+.tagline {
+    color: var(--secondary);
+    padding-left: 16px;
+    border-left: 1px solid var(--line);
+    font-size: var(--font-secondary);
+}
+
+@supports (text-box: trim-both cap alphabetic) {
+    .brand span, .tagline, .github span {
+        text-box: trim-both cap alphabetic;
+    }
+
+    .tagline {
+        padding-block: 0.35em;
+    }
+}
+
+.github {
+    gap: 4px;
+    margin-left: auto;
+    font-size: var(--font-secondary);
+}
+
+#themeToggle {
+    width: 42px;
+    padding: 0;
+    color: var(--text);
+    border-color: var(--line);
+    font-size: 1.125rem;
+}
+
+[data-theme="dark"] .moon, [data-theme="light"] .sun {
+    display: none;
+}
+
+/* Главная страница и поиск */
+main {
+    padding-top: 35px;
+    padding-bottom: 48px;
+}
+
+h1 {
+    font-size: 1.8125rem;
+    letter-spacing: -0.025em;
+    line-height: 1.24;
+    margin-bottom: 18px;
+    text-wrap: balance;
+}
+
+.home main {
+    max-width: 784px;
+    padding-top: clamp(24px, 7vh, 80px);
+    text-align: center;
+}
+
+.home .brand img, .home-logo, .intro, body:not(.home) .examples {
+    display: none;
+}
+
+.home-logo {
+    width: clamp(140px, 42vw, 200px);
+    height: auto;
+    margin: 0 auto 24px;
+}
+
+.home h1 {
+    font-size: clamp(1.75rem, 4vw, 2.375rem);
+    margin-bottom: 10px;
+}
+
+.intro {
+    margin-bottom: 24px;
+    color: var(--secondary);
+    text-wrap: pretty;
+}
+
+.home .intro, .home .home-logo {
+    display: block;
+}
+
+form {
+    position: relative;
+}
+
+form svg {
+    position: absolute;
+    left: 16px;
+    color: var(--secondary);
+    width: 21px;
+    height: 21px;
+    pointer-events: none;
+}
+
+#packageInput {
+    flex: 1;
+    min-width: 0;
+    padding: 0 14px 0 46px;
+    height: 50px;
+    font-size: 1.0625rem;
+}
+
+#packageInput::placeholder {
+    color: var(--secondary);
+}
+
+#packageInput:focus {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+}
+
+#searchBtn {
+    min-height: 50px;
+    padding: 0 34px;
+    background: #215bce;
+    border: none;
+    color: white;
+}
+
+#searchBtn:hover {
+    background: #1749ab;
+}
+
+.home .examples {
+    margin-top: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    color: var(--secondary);
+    font-size: var(--font-secondary);
+}
+
+.examples a, .fork, #count {
+    border-radius: 20px;
+    padding: 3px 11px;
+    color: var(--link);
+    background: var(--tint);
+}
+
+/* Сообщения о состоянии поиска */
+.notice, #badge-section {
+    margin-top: 18px;
+    border-radius: var(--radius-panel);
+    padding: var(--panel-padding) 18px;
+    overflow-wrap: anywhere;
+}
+
+.notice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: var(--font-secondary);
+}
+
+.notice.pending, .notice.empty {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding-block: 18px;
+}
+
+.notice-icon {
+    display: none;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    border-radius: var(--radius-panel);
+}
+
+.pending .clock-icon {
+    display: block;
+    color: var(--pending);
+    background: var(--pending-tint);
+}
+
+.empty .search-icon {
+    display: block;
+    color: var(--link);
+    background: var(--tint);
+}
+
+#noticeTitle:not(:empty) {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+#noticeTitle:not(:empty) + p {
+    color: var(--secondary);
+}
+
+.error, [aria-invalid="true"] {
+    border-color: var(--error);
+    color: var(--error);
+}
+
+#retry {
+    font-size: var(--font-small);
+}
+
+/* Бейдж и действия */
+#badge-section {
+    background: var(--tint);
+    font-size: var(--font-small);
+}
+
+.badge-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 14px;
+}
+
+.badge-row strong {
+    font-size: var(--font-secondary);
+    font-weight: 600;
+}
+
+#badgeLink {
+    justify-self: start;
+    max-width: 100%;
+}
+
+#badgeLink img {
+    display: block;
+    max-width: 100%;
+}
+
+#badgeStyle summary {
+    min-width: 11em;
+}
+
+.badge-actions {
+    gap: 0;
+    margin-left: auto;
+    position: relative;
+}
+
+#copyMarkdown {
+    border-radius: var(--radius-action) 0 0 var(--radius-action);
+    flex: 1;
+}
+
+/* Выпадающие списки */
+summary {
+    display: flex;
+    padding: 6px 12px;
+    list-style: none;
+}
+
+#formats summary {
+    border-radius: 0 var(--radius-action) var(--radius-action) 0;
+    border-left: none;
+}
+
+.choice {
+    position: relative;
+}
+
+.choice summary {
+    justify-content: space-between;
+    min-width: 9.5em;
+}
+
+details[open] summary {
+    border-color: var(--link);
+    background: var(--tint);
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+details[open] summary svg {
+    transform: rotate(180deg);
+}
+
+.options {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 1;
+    background: var(--surface);
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px #10182821;
+    width: min(230px, 100%);
+}
+
+.options button {
+    border: none;
+    width: 100%;
+    justify-content: start;
+    color: var(--text);
+}
+
+.options button:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+}
+
+.choice .options {
+    width: 12em;
+    min-width: 100%;
+}
+
+#format .options {
+    left: 0;
+    right: auto;
+}
+
+.choice button {
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.choice button[aria-pressed="true"] {
+    background: var(--tint);
+    color: var(--link);
+}
+
+.choice button[aria-pressed="true"]::after, #copyStatus.success::before {
+    content: "";
+    width: 6px;
+    height: 11px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+/* Код бейджа и уведомления о копировании */
+.code-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-small);
+    margin-top: 14px;
+}
+
+#copyStatus:not(:empty) {
+    padding: 10px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+#copyStatus.success:not(:empty) {
+    position: fixed;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    box-shadow: 0 6px 24px #10182829;
+    color: var(--success);
+    pointer-events: none;
+}
+
+#copyStatus.error:not(:empty) {
+    border-color: var(--error);
+    margin-top: 10px;
+}
+
+textarea {
+    display: block;
+    margin-top: 10px;
+    padding: 8px 12px;
+    width: 100%;
+    field-sizing: content;
+    resize: none;
+    font-family: Consolas, monospace;
+}
+
+/* Результаты поиска и фильтры */
+#results {
+    margin-top: 28px;
+}
+
+.result-header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: 1.4375rem;
+    letter-spacing: -0.02em;
+}
+
+#count {
+    font-size: var(--font-secondary);
+    font-weight: 600;
+    letter-spacing: normal;
+}
+
+.filters {
+    font-size: var(--font-small);
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+#hideForks {
+    gap: 6px;
+    padding-inline: 12px;
+}
+
+#hideForks[aria-pressed="true"] {
+    background: var(--tint);
+    border-color: var(--link);
+    box-shadow: inset 0 0 0 1px var(--link);
+}
+
+#forkCount {
+    min-width: 20px;
+    padding: 1px 5px;
+    border-radius: var(--radius-panel);
+    font-size: 0.8125rem;
+    background: var(--tint);
+}
+
+#hideForks[aria-pressed="true"] #forkCount {
+    background: var(--link);
+    color: var(--surface);
+}
+
+/* Список репозиториев */
+#repositories {
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.repo-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 14px;
+    padding: 20px 24px;
+    color: var(--secondary);
+    overflow-wrap: anywhere;
+}
+
+.repo-card + .repo-card {
+    border-top: 1px solid var(--line);
+}
+
+.repo-avatar {
+    grid-row: 1 / 3;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    background: var(--page);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.repo-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.repo-avatar img + svg {
+    display: none;
+}
+
+.repo-name {
+    font-size: 1.125rem;
+}
+
+.fork {
+    font-size: 0.8125rem;
+    margin-left: 6px;
+}
+
+.repo-card p {
+    margin-top: 4px;
+    font-size: var(--font-secondary);
+}
+
+.repo-meta {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    font-size: var(--font-small);
+    font-variant-numeric: tabular-nums;
+    padding-top: 4px;
+    align-self: flex-start;
+    gap: 14px;
+}
+
+.repo-meta span {
+    gap: 6px;
+    min-width: 54px;
+}
+
+#shown {
+    margin-top: 14px;
+    font-size: var(--font-small);
+    color: var(--secondary);
+    text-align: center;
+}
+
+#more {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* Адаптивная вёрстка */
+@media (max-width: 900px) {
+    .badge-row {
+        grid-template-columns: 1fr auto;
+    }
+
+    #badgeStyle {
+        grid-area: 1 / 2;
+        justify-self: end;
+    }
+}
+
+@media (max-width: 700px) {
+    :root {
+        --page-padding: 16px;
+    }
+
+    .header-inner {
+        min-height: 64px;
+    }
+
+    .brand {
+        font-size: 1.4375rem;
+    }
+
+    .brand img {
+        width: 39px;
+    }
+
+    .tagline {
+        display: none;
+    }
+
+    main {
+        padding-top: 24px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 16px;
+    }
+
+    #searchBtn {
+        padding: 0 18px;
+    }
+
+    #packageInput {
+        padding: 0 8px 0 36px;
+        font-size: 1rem;
+    }
+
+    form svg {
+        left: 10px;
+        width: 18px;
+    }
+
+    #badge-section {
+        margin-top: 14px;
+        padding: var(--panel-padding);
+    }
+
+    .badge-row {
+        gap: 12px 4px;
+    }
+
+    .badge-row strong, .repo-card p {
+        font-size: var(--font-small);
+    }
+
+    button, summary {
+        min-height: 44px;
+        padding-inline: 10px;
+    }
+
+    #results {
+        margin-top: 20px;
+    }
+
+    .result-header {
+        margin-bottom: 8px;
+        gap: var(--gap-small) var(--gap);
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    .repo-card {
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: var(--gap);
+        align-items: center;
+        padding: 15px 16px;
+    }
+
+    .repo-avatar {
+        grid-row: 1;
+        align-self: start;
+        width: 28px;
+        height: 28px;
+    }
+
+    .repo-card p, .repo-meta {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    .repo-name {
+        font-size: 1.0625rem;
+    }
+
+    .repo-meta {
+        padding-top: 10px;
+    }
+}
+
+@media (max-width: 560px) {
+    .notice {
+        grid-template-columns: 1fr;
+        padding: var(--panel-padding);
+        gap: var(--gap);
+        font-size: var(--font-small);
+    }
+
+    .notice.pending, .notice.empty {
+        grid-template-columns: auto minmax(0, 1fr);
+        padding-block: var(--panel-padding);
+    }
+
+    .notice-icon {
+        align-self: start;
+        width: 34px;
+        height: 34px;
+        padding: 7px;
+    }
+
+    #retry {
+        grid-column: 1 / -1;
+    }
+
+    #badgeStyle summary {
+        min-width: 0;
+        gap: 6px;
+        padding-inline: 8px;
+    }
+
+    #badgeStyle .palette {
+        display: none;
+    }
+
+    #badgeLink, .badge-actions {
+        grid-column: 1 / -1;
+    }
+
+    #badgeLink {
+        justify-self: center;
+    }
+
+    .badge-actions {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 500px) {
+    .examples span {
+        width: 100%;
+    }
+
+    .home .examples {
+        gap: var(--gap-small);
+        font-size: var(--font-small);
+    }
+
+    .examples a {
+        padding: 6px 9px;
+    }
+
+    .filters {
+        flex: 1 1 auto;
+        gap: var(--gap-small);
+    }
+
+    #sort {
+        margin-left: auto;
+    }
+
+    #hideForks, #sort summary {
+        padding-inline: 8px;
+        min-width: 0;
+    }
+}
